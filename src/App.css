@@ -70,6 +70,49 @@
   background-color: #ffffff;
 }
 
+/* ---------- Portfolio styles ---------- */
+
+/* Styles the smaller headings inside a section, like "Tools" in Skills. */
+.gallery-section > h3 {
+  margin: 24px 0 12px;
+  color: #1e3a8a;
+}
+
+/* Puts my contact links side by side with space between them. */
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+/* Spaces out my tech and skill tags.
+   flex-wrap lets the tags move onto a new line when they run out of room. */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Styles every link on my portfolio page. */
+.app a {
+  color: #1d4ed8;
+  font-weight: bold;
+}
+
+/* Adds space above the "View on GitHub" and "Visit website" links. */
+.component-example > a {
+  display: inline-block;
+  margin-top: 16px;
+}
+
+/* Keeps each resource icon small instead of stretching it across the box. */
+.resource-icon {
+  width: 56px;
+  margin-bottom: 12px;
+}
+
 /* Reduces page and card spacing on smaller screens. */
 @media (max-width: 600px) {
   .app {
