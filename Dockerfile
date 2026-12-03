@@ -1,8 +1,8 @@
-# Stage 1: Uses Node.js to create the optimized React production build.
+# Stage 1: Uses Node.js to create the optimized React production build of my portfolio.
 FROM node:24-alpine AS build
 
 # Creates and selects the required working directory inside Docker.
-WORKDIR /divino_paolo_ui_garden_build_checks
+WORKDIR /divino_paolo_final_site
 
 # Turns off Husky because Git hooks are not needed inside the container.
 ENV HUSKY=0
@@ -27,16 +27,16 @@ RUN npm run build
 FROM nginx:1.27-alpine
 
 # Uses the required directory for the hosted site files.
-WORKDIR /divino_paolo_ui_garden_build_checks
+WORKDIR /divino_paolo_final_site
 
 # Copies the React build from Stage 1 into the hosting directory.
-COPY --from=build /divino_paolo_ui_garden_build_checks/build .
+COPY --from=build /divino_paolo_final_site/build .
 
 # Copies our Nginx settings into the server.
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Documents that the web server listens on port 8018.
-EXPOSE 8018
+# Documents that the web server listens on port 5575.
+EXPOSE 5575
 
 # Starts Nginx and keeps it running as the main container process.
 CMD ["nginx", "-g", "daemon off;"]
