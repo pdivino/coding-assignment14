@@ -139,3 +139,21 @@ export const resources: Resource[] = [
     link: 'https://react.dev/',
   },
 ];
+
+// My everyday developer setup.
+// Each row in rows becomes one row in my Table component.
+export const developerSetup = {
+  description:
+    'This is the setup I use every day to write, run, and test my code.',
+  headers: ['Setting', 'My Setup'],
+  rows: [
+    ['VS Code theme', 'Dark 2026'],
+    [
+      'VS Code extensions',
+      'Live Server, WSL, GitHub Copilot, DB Viewer, Jupyter, and the Extension Pack for Java',
+    ],
+    ['Terminal for React projects', 'PowerShell inside the VS Code terminal'],
+    ['Terminal for Rails projects', 'Ubuntu (WSL) inside the VS Code terminal'],
+    ['Preferred editor font', 'Consolas'],
+  ],
+};

@@ -6,10 +6,17 @@ import { Card } from './Components/Card/Index';
 import { HeroImage } from './Components/HeroImage/Index';
 import { Img } from './Components/Img/Index';
 import { Label } from './Components/Label/Index';
+import { Table } from './Components/Table/Index';
 import { Text } from './Components/Text/Index';
 
 // Imports all of my portfolio content from portfolioData.ts.
-import { basicInfo, projects, resources, skills } from './portfolioData';
+import {
+  basicInfo,
+  developerSetup,
+  projects,
+  resources,
+  skills,
+} from './portfolioData';
 
 // App is the main page of my portfolio website.
 function App() {
@@ -112,6 +119,22 @@ function App() {
               </a>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* DEVELOPER SETUP */}
+      <section className="gallery-section" id="developer-setup">
+        <h2>Developer Setup</h2>
+        <Text content={developerSetup.description} />
+
+        {/* My Table component builds the whole table from the headers and rows.
+            The table-container lets it scroll sideways on small screens. */}
+        <div className="table-container">
+          <Table
+            headers={developerSetup.headers}
+            rows={developerSetup.rows}
+            footerText="My everyday developer setup"
+          />
         </div>
       </section>
     </main>
